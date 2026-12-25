@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-pdm-green: #76B82A;
+  --color-pdm-blue: #114B73;
+  --color-pdm-light: #F4F7F6;
+  --color-pdm-dark: #1F2937;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Page transition animation */
+  --animate-page-in: page-in 0.35s ease both;
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  @apply antialiased;
+}
+
+/* Accessibility Overrides */
+html.a11y-text-large { font-size: 115% !important; }
+html.a11y-text-small { font-size: 90% !important; }
+
+html.a11y-high-contrast { filter: contrast(150%) !important; }
+html.a11y-high-contrast body { background-color: #000; color: #fff; }
+
+html.a11y-high-saturation { filter: saturate(200%) !important; }
+
+html.a11y-pause-animations * {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html.a11y-large-cursor, html.a11y-large-cursor * {
+  cursor: zoom-in !important;
+}
