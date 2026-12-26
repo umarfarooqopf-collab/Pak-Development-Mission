@@ -21,7 +21,7 @@ The first admin is created from `ADMIN_EMAIL` and `ADMIN_PASSWORD`. The password
 
 ## Environment variables
 
-See `.env.example`. Set real values only in Hostinger. Never commit them.
+See `.env.example`. Set real values only in Hostinger. Never commit them. If `DATABASE_URL` is set (hPanel's "Connect a database" adds it), it is used instead of the separate `DB_*` variables.
 
 ## Local development
 

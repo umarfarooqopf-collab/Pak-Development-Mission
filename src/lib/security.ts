@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { execute, query } from "./db";
+import { dbSettings, execute, query } from "./db";
 
 type HeaderBag = { get(name: string): string | null };
 
@@ -12,7 +12,7 @@ export function clientIp(headers: HeaderBag): string {
 
 /** IP addresses are never stored as-is, only as a salted hash used for rate limits. */
 export function hashIp(ip: string): string {
-  return createHash("sha256").update(`${process.env.DB_NAME || "pdm"}:${ip}`).digest("hex");
+  return createHash("sha256").update(`${dbSettings()?.database || "pdm"}:${ip}`).digest("hex");
 }
 
 /**
